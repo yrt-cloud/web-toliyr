@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Extra Food - UI Refresh & Synchronization</title>
+    <title>Extra Food - Compact UI</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap');
@@ -47,7 +47,7 @@
         .bg-slate-50, .bg-slate-100 { background-color: var(--input-bg) !important; }
 
         .progress-container {
-            height: 12px;
+            height: 10px;
             background: var(--border-color);
             border-radius: 99px;
             overflow: hidden;
@@ -58,16 +58,23 @@
             border-radius: 99px;
         }
         
-        .item-input-box {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 6px 10px;
+        /* Input item menu yang lebih tipis & hemat tempat */
+        .item-input-compact {
+            background-color: transparent;
+            border: none;
+            border-bottom: 1px solid transparent;
+            padding: 2px 4px;
             width: 100%;
-            font-size: 11px;
-            font-weight: 600;
+            font-size: 10px;
+            font-weight: 700;
             outline: none;
             color: var(--text-main);
+            transition: border-color 0.15s ease;
+        }
+        .item-input-compact:focus {
+            border-bottom-color: var(--teal-primary);
+            background-color: var(--input-bg);
+            border-radius: 4px;
         }
 
         @media print {
@@ -119,9 +126,9 @@
         }
 
         .profile-img {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
             object-fit: cover;
             background-color: var(--teal-primary);
             display: flex;
@@ -129,7 +136,7 @@
             justify-content: center;
             color: white;
             font-weight: 900;
-            font-size: 16px;
+            font-size: 15px;
             flex-shrink: 0;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
@@ -138,7 +145,7 @@
             background-color: var(--input-bg);
             border: 1px dashed var(--border-color);
             border-radius: 8px;
-            padding: 5px 10px;
+            padding: 4px 8px;
             font-size: 11px;
             font-weight: 600;
             color: var(--text-main);
@@ -171,197 +178,122 @@
             transform: translateY(0);
             opacity: 1;
         }
-
-        /* --- GROUPED BAR CHART (GAYA GAMBAR REFERENSI: 2 BATANG PER ORANG) --- */
-        .grouped-bar {
-            width: 18px;
-            border-radius: 4px 4px 0 0;
-            transition: height 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease;
-            position: relative;
-            min-height: 4px;
-        }
-        .grouped-bar-group:hover .grouped-bar {
-            filter: brightness(1.04);
-        }
-        .grouped-bar-value {
-            position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 8px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
     </style>
 </head>
-<body class="p-4 md:p-8">
-    <div id="app" class="max-w-[1400px] mx-auto no-print">
+<body class="p-3 md:p-6">
+    <div id="app" class="max-w-[1440px] mx-auto no-print">
         <!-- HEADER -->
-        <header class="mb-8 flex flex-col lg:flex-row justify-between items-center bg-white p-6 rounded-3xl border border-slate-200 card-shadow gap-4">
-            <div class="flex items-center gap-6 w-full lg:w-auto justify-between lg:justify-start">
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-lg" style="background-color: var(--teal-primary);">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2H2m9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke-width="2.5"></path></svg>
+        <header class="mb-5 flex flex-col lg:flex-row justify-between items-center bg-white p-5 rounded-3xl border border-slate-200 card-shadow gap-4">
+            <div class="flex items-center gap-5 w-full lg:w-auto justify-between lg:justify-start">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-white shadow-lg" style="background-color: var(--teal-primary);">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2H2m9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke-width="2.5"></path></svg>
                     </div>
                     <div>
-                        <h1 class="text-2xl font-black tracking-tight text-slate-900 uppercase">Extra<span style="color: var(--teal-primary);">Food</span></h1>
+                        <h1 class="text-xl md:text-2xl font-black tracking-tight text-slate-900 uppercase">Extra<span style="color: var(--teal-primary);">Food</span></h1>
                         <p class="text-[9px] text-slate-400 font-extrabold uppercase tracking-[0.2em]">COC CASH BNI KCU BANDUNG</p>
                     </div>
                 </div>
 
-                <div class="hidden md:flex flex-col border-l-2 border-slate-100 pl-6">
+                <div class="hidden md:flex flex-col border-l-2 border-slate-100 pl-5">
                     <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">LIVE CLOCK</span>
-                    <div id="digitalClock" class="text-xl font-extrabold tracking-tighter" style="color: var(--teal-primary);">00.00.00</div>
+                    <div id="digitalClock" class="text-lg font-extrabold tracking-tighter" style="color: var(--teal-primary);">00.00.00</div>
                 </div>
             </div>
             
             <div class="flex flex-wrap gap-2 w-full lg:w-auto justify-end items-center">
                 <button onclick="toggleTheme()" class="theme-toggle shadow-md" title="Ganti Tema Terang/Gelap">
-                    <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707m12.728 12.728L12 12m0 0l-4-4m4 4l4-4m-4 4l-4 4m4-4l4 4" stroke-width="2" stroke-linecap="round"></path><circle cx="12" cy="12" r="5" stroke-width="2"></circle></svg>
-                    <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707m12.728 12.728L12 12m0 0l-4-4m4 4l4-4m-4 4l-4 4m4-4l4 4" stroke-width="2" stroke-linecap="round"></path><circle cx="12" cy="12" r="5" stroke-width="2"></circle></svg>
+                    <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                 </button>
 
-                <button onclick="openAddEmployeeModal()" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-width="3" stroke-linecap="round"></path></svg>
+                <button onclick="openAddEmployeeModal()" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-xl font-black text-[10px] uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-width="3" stroke-linecap="round"></path></svg>
                     Tambah Pegawai
                 </button>
 
-                <button onclick="document.getElementById('fileInput').click()" class="bg-slate-100 text-slate-700 px-4 py-2.5 rounded-xl font-bold text-[10px] uppercase hover:bg-slate-200 transition-all border border-slate-200">Muat Backup</button>
+                <button onclick="document.getElementById('fileInput').click()" class="bg-slate-100 text-slate-700 px-3.5 py-2 rounded-xl font-bold text-[10px] uppercase hover:bg-slate-200 transition-all border border-slate-200">Muat Backup</button>
                 <input type="file" id="fileInput" class="hidden" accept=".json" onchange="importData(event)">
                 
-                <button onclick="exportData()" class="bg-slate-800 text-white px-4 py-2.5 rounded-xl font-bold text-[10px] uppercase hover:opacity-90 transition-all">Simpan Backup</button>
+                <button onclick="exportData()" class="bg-slate-800 text-white px-3.5 py-2 rounded-xl font-bold text-[10px] uppercase hover:opacity-90 transition-all">Simpan Backup</button>
                 
-                <button onclick="printRekap()" class="text-white px-5 py-2.5 rounded-xl font-black text-[11px] uppercase flex items-center gap-2 hover:opacity-90 transition-all shadow-lg" style="background-color: var(--teal-primary);">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" stroke-width="2.5"></path></svg>
+                <button onclick="printRekap()" class="text-white px-4 py-2 rounded-xl font-black text-[10px] uppercase flex items-center gap-1.5 hover:opacity-90 transition-all shadow-lg" style="background-color: var(--teal-primary);">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" stroke-width="2.5"></path></svg>
                     Cetak Laporan
                 </button>
             </div>
         </header>
 
         <!-- DASHBOARD ATAS -->
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
-            <div class="lg:col-span-3 bg-white p-6 rounded-[2rem] border border-slate-200 flex flex-col md:flex-row gap-6 card-shadow items-end">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-5">
+            <div class="lg:col-span-3 bg-white p-5 rounded-3xl border border-slate-200 flex flex-col md:flex-row gap-4 card-shadow items-end">
                 <div class="flex-1 w-full">
-                    <label class="text-[10px] font-black text-slate-400 uppercase mb-2 block tracking-wider">Periode Aktif</label>
-                    <input type="text" id="periodInput" value="PERIODE 01 - 05 SEPTEMBER 2025" onchange="updateMeta('period', this.value)" class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 font-bold text-sm uppercase w-full outline-none focus:ring-2 focus:ring-[#1ba0ad]">
+                    <label class="text-[9px] font-black text-slate-400 uppercase mb-1.5 block tracking-wider">Periode Aktif</label>
+                    <input type="text" id="periodInput" value="PERIODE 01 - 05 SEPTEMBER 2025" onchange="updateMeta('period', this.value)" class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 font-bold text-xs uppercase w-full outline-none focus:ring-2 focus:ring-[#1ba0ad]">
                 </div>
                 <div class="flex-1 w-full">
-                    <label class="text-[10px] font-black text-slate-400 uppercase mb-2 block tracking-wider">Bulan Berjalan</label>
-                    <input type="text" id="monthInput" value="SEPTEMBER 2025" onchange="updateMeta('month', this.value)" class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 font-bold text-sm uppercase w-full outline-none focus:ring-2 focus:ring-[#1ba0ad]">
+                    <label class="text-[9px] font-black text-slate-400 uppercase mb-1.5 block tracking-wider">Bulan Berjalan</label>
+                    <input type="text" id="monthInput" value="SEPTEMBER 2025" onchange="updateMeta('month', this.value)" class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 font-bold text-xs uppercase w-full outline-none focus:ring-2 focus:ring-[#1ba0ad]">
+                </div>
+                <div class="w-full md:w-40">
+                    <label class="text-[9px] font-black text-teal-600 uppercase mb-1.5 block tracking-wider" title="Digunakan otomatis untuk potongan Cuti/Sakit/Izin">Budget / Hari (Rp)</label>
+                    <input type="number" id="dailyBudgetInput" value="20000" step="1000" min="0" onchange="updateDailyBudget(this.value)" class="bg-teal-50 border border-teal-200 rounded-xl px-3.5 py-2.5 text-teal-900 font-black text-xs w-full outline-none focus:ring-2 focus:ring-[#1ba0ad]">
                 </div>
                 <div class="flex flex-wrap md:flex-nowrap gap-2 w-full md:w-auto">
-                    <button onclick="startNewPeriod()" title="Mulai Periode Baru dengan Input Kosong" class="flex-1 md:flex-initial px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-[10px] uppercase flex items-center justify-center gap-1.5 transition-all whitespace-nowrap shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-width="2.5" stroke-linecap="round"></path></svg>
+                    <button onclick="startNewPeriod()" title="Mulai Periode Baru dengan Input Kosong" class="flex-1 md:flex-initial px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-[10px] uppercase flex items-center justify-center gap-1 transition-all whitespace-nowrap shadow-sm">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-width="2.5" stroke-linecap="round"></path></svg>
                         + Periode Baru
                     </button>
-                    <button onclick="saveCurrentToHistory()" title="Sistem melakukan Simpan Otomatis (Autosave) setiap kali ada perubahan data" class="flex-1 md:flex-initial px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 font-black text-[10px] uppercase flex items-center justify-center gap-1.5 transition-all whitespace-nowrap shadow-sm">
-                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                        Autosave Periode (Aktif)
+                    <button onclick="saveCurrentToHistory()" title="Sistem melakukan Simpan Otomatis (Autosave) setiap kali ada perubahan data" class="flex-1 md:flex-initial px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 font-black text-[10px] uppercase flex items-center justify-center gap-1 transition-all whitespace-nowrap shadow-sm">
+                        <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                        Autosave Aktif
                     </button>
-                    <button onclick="openHistoryModal()" class="flex-1 md:flex-initial px-4 py-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 font-black text-[10px] uppercase flex items-center justify-center gap-1.5 transition-all whitespace-nowrap">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    <button onclick="openHistoryModal()" class="flex-1 md:flex-initial px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 font-black text-[10px] uppercase flex items-center justify-center gap-1 transition-all whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                         History (<span id="historyBadge">0</span>)
                     </button>
                 </div>
             </div>
-            <div class="p-6 rounded-[2rem] flex flex-col justify-center items-center text-white relative overflow-hidden shadow-xl" style="background-color: var(--teal-primary);">
-                <div class="absolute -right-6 -top-6 w-24 h-24 bg-white/20 rounded-full blur-2xl"></div>
-                <p class="text-[10px] font-black opacity-80 uppercase tracking-[0.2em] mb-2">Total Seluruh Biaya</p>
-                <h2 id="grandTotalDisplay" class="text-3xl font-black tracking-tighter">Rp 0</h2>
-                <span id="totalEmployeeCount" class="text-[10px] opacity-75 font-semibold mt-1">0 PEGAWAI TERDAFTAR</span>
-            </div>
-        </div>
-
-        <!-- PANEL GRAFIK GROUPED BAR CHART (2 BATANG PER PEGAWAI: TERPAKAI & SISA LIMIT) -->
-        <div class="mb-6 bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200 card-shadow relative overflow-hidden">
-            <div class="flex justify-end mb-1">
-                <button onclick="toggleChartCollapse()" id="toggleChartBtn" class="text-[10px] font-black uppercase px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition-all">
-                    Sembunyikan
-                </button>
-            </div>
-
-            <div id="inlineChartBody">
-                <!-- Judul Gaya Gambar Contoh -->
-                <div class="text-center mb-5">
-                    <p class="text-[11px] md:text-xs font-extrabold tracking-[0.22em] text-slate-500 uppercase">LAPORAN PENGGUNAAN BUDGET</p>
-                    <h3 class="text-xl md:text-2xl font-black tracking-wide uppercase mt-0.5" style="color: #5b89c4;">SUDAH TERPAKAI &amp; SISA LIMIT</h3>
-                </div>
-
-                <!-- Legenda Atas (Kotak Rounded Seperti Gambar 1) -->
-                <div class="flex items-center justify-center gap-6 md:gap-8 mb-6 flex-wrap">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-4 h-4 rounded-[4px] inline-block shadow-xs" style="background-color: #f88b8b;"></span>
-                        <span class="text-xs font-bold text-slate-600">Sudah Terpakai</span>
-                    </div>
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-4 h-4 rounded-[4px] inline-block shadow-xs" style="background-color: #fdd482;"></span>
-                        <span class="text-xs font-bold text-slate-600">Sisa Limit</span>
-                    </div>
-                </div>
-
-                <!-- Area Grafik dengan Sumbu Y & Garis Grid Horizontal -->
-                <div class="max-w-5xl mx-auto">
-                    <div class="flex items-stretch">
-                        <!-- Sumbu Y (Label Nominal) -->
-                        <div id="groupedYAxis" class="flex flex-col justify-between items-end pr-3 text-[11px] font-bold text-slate-500 select-none pb-[34px] pt-4" style="height: 254px;">
-                            <!-- Dynamic Y-Axis Ticks -->
-                        </div>
-
-                        <!-- Area Batang + Garis Grid -->
-                        <div class="flex-1 overflow-x-auto custom-scrollbar">
-                            <div id="groupedChartCanvas" class="relative min-w-max">
-                                <!-- Dynamic Grid & Grouped Bars Render Here -->
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Legenda Bawah (Lingkaran Seperti Gambar 1) -->
-                    <div class="flex items-center justify-center gap-6 md:gap-10 mt-5 pt-4 border-t border-slate-100 flex-wrap">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-4 h-4 rounded-full inline-block" style="background-color: #f88b8b;"></span>
-                            <span class="text-[11px] font-bold text-slate-600">Penggunaan Extra Food</span>
-                        </div>
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-4 h-4 rounded-full inline-block" style="background-color: #fdd482;"></span>
-                            <span class="text-[11px] font-bold text-slate-600">Sisa Saldo Limit</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="p-5 rounded-3xl flex flex-col justify-center items-center text-white relative overflow-hidden shadow-xl" style="background-color: var(--teal-primary);">
+                <div class="absolute -right-6 -top-6 w-20 h-20 bg-white/20 rounded-full blur-2xl"></div>
+                <p class="text-[9px] font-black opacity-80 uppercase tracking-[0.2em] mb-1">Total Seluruh Biaya</p>
+                <h2 id="grandTotalDisplay" class="text-2xl md:text-3xl font-black tracking-tighter">Rp 0</h2>
+                <span id="totalEmployeeCount" class="text-[9px] opacity-75 font-semibold mt-0.5">0 PEGAWAI TERDAFTAR</span>
             </div>
         </div>
 
         <!-- SEARCH BAR -->
-        <div class="mb-6 p-1.5 rounded-2xl flex items-center gap-3 shadow-inner" style="background-color: var(--amber-accent);">
-            <div class="bg-white/20 p-3 rounded-xl ml-2">
-                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="3" stroke-linecap="round"></path></svg>
+        <div class="mb-5 p-1 rounded-2xl flex items-center gap-3 shadow-inner" style="background-color: var(--amber-accent);">
+            <div class="bg-white/20 p-2.5 rounded-xl ml-1.5">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="3" stroke-linecap="round"></path></svg>
             </div>
             <input type="text" id="searchEmployee" oninput="renderEmployees()" placeholder="CARI NAMA ATAU KETERANGAN PEGAWAI..." class="w-full bg-transparent font-black text-xs uppercase tracking-widest outline-none text-white placeholder-white/70">
-            <button onclick="toggleAllCompactMode()" id="globalCompactBtn" class="bg-white/20 hover:bg-white/30 text-white px-3.5 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-wider transition-all whitespace-nowrap mr-1.5 flex items-center gap-1.5" title="Lipat atau buka semua kartu pegawai">
+            <button onclick="toggleAllCompactMode()" id="globalCompactBtn" class="bg-white/20 hover:bg-white/30 text-white px-3.5 py-2 rounded-xl font-black text-[10px] uppercase tracking-wider transition-all whitespace-nowrap mr-1.5 flex items-center gap-1.5" title="Lipat atau buka semua kartu pegawai">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-width="2.5" stroke-linecap="round"></path></svg>
                 <span>Mode Ringkas</span>
             </button>
         </div>
 
         <!-- DAFTAR KARTU PEGAWAI -->
-        <div id="employeeList" class="space-y-8 mb-16">
+        <div id="employeeList" class="space-y-4 mb-12">
             <!-- Dynamic HTML renders here -->
         </div>
 
         <!-- MASTER DATA BARANG -->
-        <div class="mt-16 pt-10 border-t-2 border-slate-200 border-dashed">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-white p-6 rounded-[2.5rem] border border-slate-200 card-shadow lg:col-span-2">
-                    <div class="flex justify-between items-center mb-5">
+        <div class="mt-10 pt-8 border-t-2 border-slate-200 border-dashed">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 card-shadow lg:col-span-2">
+                    <div class="flex justify-between items-center mb-4">
                         <div>
                             <h3 class="font-black text-xs uppercase text-slate-800 tracking-wider">Daftar Master Menu / Barang</h3>
                             <p class="text-[10px] text-slate-400 font-semibold">Menu yang terdaftar di sini otomatis digunakan saat tambah item pegawai</p>
                         </div>
-                        <button onclick="addMasterItemPrompt()" class="px-4 py-2 rounded-xl text-[10px] font-black hover:opacity-90 text-white transition-all shadow-md" style="background-color: var(--teal-primary);">+ TAMBAH MENU</button>
+                        <button onclick="addMasterItemPrompt()" class="px-3.5 py-2 rounded-xl text-[10px] font-black hover:opacity-90 text-white transition-all shadow-md" style="background-color: var(--teal-primary);">+ TAMBAH MENU</button>
                     </div>
-                    <div class="mb-4">
-                        <input type="text" id="searchMasterItem" oninput="renderMasterItems()" placeholder="Cari menu di master barang..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-[11px] font-bold uppercase outline-none focus:ring-1 focus:ring-[#1ba0ad]">
+                    <div class="mb-3">
+                        <input type="text" id="searchMasterItem" oninput="renderMasterItems()" placeholder="Cari menu di master barang..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-[11px] font-bold uppercase outline-none focus:ring-1 focus:ring-[#1ba0ad]">
                     </div>
-                    <div class="max-h-72 overflow-y-auto pr-2 custom-scrollbar">
+                    <div class="max-h-64 overflow-y-auto pr-2 custom-scrollbar">
                         <table class="w-full text-left">
                             <thead>
                                 <tr class="text-[9px] font-black uppercase text-slate-400 border-b border-slate-100 pb-2">
@@ -377,18 +309,18 @@
                     </div>
                 </div>
 
-                <div class="bg-white p-6 rounded-[2.5rem] border border-slate-200 card-shadow flex flex-col justify-between">
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 card-shadow flex flex-col justify-between">
                     <div>
                         <h3 class="font-black text-xs uppercase text-slate-800 tracking-wider mb-2">Informasi & Reset Data</h3>
                         <p class="text-[11px] text-slate-500 leading-relaxed mb-4">
                             Semua perubahan data (penambahan pegawai, menu harian, keterangan, & master harga) langsung tersimpan di browser Anda.
                         </p>
-                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 mb-4">
+                        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 mb-4">
                             <p class="text-[10px] text-amber-800 font-bold uppercase">💡 Sinkronisasi Backup File Lama:</p>
-                            <p class="text-[10px] text-amber-700 font-medium mt-1">Tombol "Muat Backup" sekarang dapat mengenali file backup JSON lama dengan format beragam secara otomatis.</p>
+                            <p class="text-[10px] text-amber-700 font-medium mt-1">Tombol "Muat Backup" dapat mengenali file backup JSON lama dengan format beragam secara otomatis.</p>
                         </div>
                     </div>
-                    <button onclick="resetAllData()" class="w-full py-3 rounded-2xl border-2 border-red-200 text-red-600 hover:bg-red-50 font-black text-[10px] uppercase tracking-wider transition-all">
+                    <button onclick="resetAllData()" class="w-full py-2.5 rounded-2xl border-2 border-red-200 text-red-600 hover:bg-red-50 font-black text-[10px] uppercase tracking-wider transition-all">
                         Reset Ke Data Default
                     </button>
                 </div>
@@ -456,6 +388,7 @@
         const DEFAULT_STATE = {
             period: "PERIODE 01 - 05 SEPTEMBER 2025",
             month: "SEPTEMBER 2025",
+            dailyBudget: 20000,
             history: [],
             masterItems: [
                 { name: "LEMONIA", price: 10000 },
@@ -475,9 +408,10 @@
                 {
                     id: "emp_default_1",
                     name: "DADAN TARYANTO",
-                    keterangan: "...............................................",
+                    keterangan: "",
                     whatsapp: "",
                     budgetLimit: 80000,
+                    dayStatus: { SENIN: "HADIR", SELASA: "HADIR", RABU: "HADIR", KAMIS: "HADIR", JUMAT: "HADIR" },
                     days: {
                         SENIN: [
                             { id: "i1", name: "LEMONIA", qty: 1, price: 10000 },
@@ -605,135 +539,18 @@
             }
         }
 
-        // --- GROUPED BAR CHART RENDERER (2 BATANG PER PEGAWAI: TERPAKAI & SISA LIMIT) ---
-        function toggleChartCollapse() {
-            const body = document.getElementById('inlineChartBody');
-            const btn = document.getElementById('toggleChartBtn');
-            if (!body || !btn) return;
-
-            const isHidden = body.classList.toggle('hidden');
-            btn.textContent = isHidden ? 'Tampilkan' : 'Sembunyikan';
-        }
-
-        function formatCompactK(num) {
-            const abs = Math.abs(num);
-            const sign = num < 0 ? '-' : '';
-            if (abs >= 1000) {
-                const val = abs / 1000;
-                return sign + (Number.isInteger(val) ? val : val.toFixed(1).replace('.0', '')) + 'k';
-            }
-            return sign + abs;
-        }
-
-        function renderInfographicChart() {
-            const yAxisContainer = document.getElementById('groupedYAxis');
-            const chartCanvas = document.getElementById('groupedChartCanvas');
-
-            if (!yAxisContainer || !chartCanvas) return;
-
-            if (!appState.employees || appState.employees.length === 0) {
-                yAxisContainer.innerHTML = '';
-                chartCanvas.innerHTML = `<div class="py-12 text-center text-xs font-bold text-slate-400 uppercase">Belum ada data pegawai untuk ditampilkan.</div>`;
-                return;
-            }
-
-            // Hitung nilai maksimum untuk skala Sumbu Y yang proporsional (4 interval seperti 0, 20k, 40k, 60k, 80k)
-            let maxVal = 80000;
-            appState.employees.forEach(emp => {
-                const usage = calculateEmployeeTotal(emp);
-                const limit = emp.budgetLimit || 80000;
-                const remaining = Math.max(0, limit - usage);
-                maxVal = Math.max(maxVal, usage, limit, remaining);
-            });
-
-            // Bulatkan kelipatan 20.000 agar sumbu Y rapi
-            const stepCount = 4;
-            const rawStep = maxVal / stepCount;
-            const step = Math.ceil(rawStep / 5000) * 5000;
-            const niceMax = step * stepCount;
-
-            // Render Label Sumbu Y (dari atas ke bawah)
-            const yTicks = [];
-            for (let i = stepCount; i >= 0; i--) {
-                const val = i * step;
-                yTicks.push(`<span>${val === 0 ? '0' : formatCompactK(val)}</span>`);
-            }
-            yAxisContainer.innerHTML = yTicks.join('');
-
-            const chartHeight = 200; // Tinggi area batang dalam px
-
-            // Garis Grid Horizontal (4 garis atas + garis dasar 0)
-            const gridLinesHtml = `
-                <div class="absolute inset-x-0 top-4 flex flex-col justify-between pointer-events-none" style="height: ${chartHeight}px;">
-                    <div class="border-b border-slate-200/80 w-full"></div>
-                    <div class="border-b border-slate-200/80 w-full"></div>
-                    <div class="border-b border-slate-200/80 w-full"></div>
-                    <div class="border-b border-slate-200/80 w-full"></div>
-                    <div class="border-b-2 border-slate-300 w-full"></div>
-                </div>
-            `;
-
-            // Render Kelompok 2 Batang untuk Setiap Pegawai
-            const groupsHtml = appState.employees.map(emp => {
-                const usage = calculateEmployeeTotal(emp);
-                const limit = emp.budgetLimit || 80000;
-                const remainingRaw = limit - usage;
-                const remainingDisplay = Math.max(0, remainingRaw);
-
-                const usageHeightPx = Math.min(chartHeight, Math.round((usage / niceMax) * chartHeight));
-                const sisaHeightPx = Math.min(chartHeight, Math.round((remainingDisplay / niceMax) * chartHeight));
-
-                const isOver = usage > limit;
-                const usageBarColor = isOver ? '#ef4444' : '#f88b8b'; // Coral Pink lembut seperti Seri 1
-                const sisaBarColor = '#fdd482';                        // Kuning Pastel lembut seperti Seri 2
-
-                const shortName = (emp.name || 'PEGAWAI').split(' ')[0];
-                const usageText = formatCompactK(usage);
-                const sisaText = formatCompactK(remainingRaw);
-
-                return `
-                    <div class="grouped-bar-group flex flex-col items-center cursor-pointer" title="${escapeHtml(emp.name)} | Terpakai: ${formatRupiah(usage)} | Sisa Limit: ${formatRupiah(remainingRaw)}">
-                        <!-- Area 2 Batang Berdampingan -->
-                        <div class="flex items-end justify-center gap-1 px-0.5" style="height: ${chartHeight}px;">
-                            <!-- Batang 1: Sudah Terpakai -->
-                            <div class="grouped-bar" style="height: ${Math.max(4, usageHeightPx)}px; background-color: ${usageBarColor};">
-                                <span class="grouped-bar-value" style="color: ${isOver ? '#dc2626' : '#e05a5a'};">${usageText}</span>
-                            </div>
-                            <!-- Batang 2: Sisa Limit -->
-                            <div class="grouped-bar" style="height: ${Math.max(4, sisaHeightPx)}px; background-color: ${sisaBarColor};">
-                                <span class="grouped-bar-value" style="color: ${remainingRaw < 0 ? '#dc2626' : '#c78a14'};">${sisaText}</span>
-                            </div>
-                        </div>
-
-                        <!-- Label Nama Pegawai di Bawah Garis 0 -->
-                        <div class="pt-2 text-center w-[54px]">
-                            <span class="text-[10px] font-bold text-slate-700 capitalize block truncate" title="${escapeHtml(emp.name)}">
-                                ${escapeHtml(shortName.toLowerCase())}
-                            </span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            chartCanvas.innerHTML = `
-                ${gridLinesHtml}
-                <div class="relative z-10 flex items-end justify-around gap-2 md:gap-3 px-2 pt-4">
-                    ${groupsHtml}
-                </div>
-            `;
-        }
-
         // --- RENDER FUNCTIONS ---
         function renderApp() {
             document.getElementById('periodInput').value = appState.period || "";
             document.getElementById('monthInput').value = appState.month || "";
+            const dailyInput = document.getElementById('dailyBudgetInput');
+            if (dailyInput) dailyInput.value = (appState.dailyBudget !== undefined ? appState.dailyBudget : 20000);
 
             renderEmployees();
             renderMasterItems();
             renderMasterDatalist();
             updateGrandTotals();
             updateHistoryBadge();
-            renderInfographicChart();
 
             saveState();
         }
@@ -751,6 +568,13 @@
         function updateMeta(field, val) {
             appState[field] = val;
             saveState();
+        }
+
+        function updateDailyBudget(val) {
+            const parsed = parseInt(val);
+            appState.dailyBudget = (!isNaN(parsed) && parsed >= 0) ? parsed : 20000;
+            renderApp();
+            showToast(`Budget harian diperbarui ke ${formatRupiah(appState.dailyBudget)}/hari`);
         }
 
         function updateGrandTotals() {
@@ -775,6 +599,32 @@
             return sum;
         }
 
+        function getAbsentDaysCount(emp) {
+            if (!emp.dayStatus) return 0;
+            return DAYS_LIST.filter(day => {
+                const status = (emp.dayStatus[day] || 'HADIR').toUpperCase();
+                return status !== 'HADIR';
+            }).length;
+        }
+
+        function getEffectiveBudget(emp) {
+            const baseLimit = emp.budgetLimit || 80000;
+            const absentDays = getAbsentDaysCount(emp);
+            const dailyRate = (appState.dailyBudget !== undefined && appState.dailyBudget !== null) ? appState.dailyBudget : 20000;
+            return Math.max(0, Math.round(baseLimit - (absentDays * dailyRate)));
+        }
+
+        function updateDayStatus(empId, day, status) {
+            const emp = appState.employees.find(e => e.id === empId);
+            if (!emp) return;
+            if (!emp.dayStatus) emp.dayStatus = {};
+            emp.dayStatus[day] = status;
+            renderApp();
+            if (status !== 'HADIR') {
+                showToast(`${emp.name} (${day}): ${status} — Budget otomatis dikurangi`);
+            }
+        }
+
         function renderEmployees() {
             const container = document.getElementById('employeeList');
             const searchKeyword = (document.getElementById('searchEmployee')?.value || "").toLowerCase().trim();
@@ -787,11 +637,11 @@
 
             if (filteredEmployees.length === 0) {
                 container.innerHTML = `
-                    <div class="bg-white p-12 rounded-[2.5rem] border border-slate-200 text-center card-shadow">
-                        <svg class="w-16 h-16 mx-auto mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-width="2"></path></svg>
-                        <h4 class="text-base font-black text-slate-700 uppercase">Tidak Ada Data Pegawai</h4>
+                    <div class="bg-white p-10 rounded-3xl border border-slate-200 text-center card-shadow">
+                        <svg class="w-14 h-14 mx-auto mb-3 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-width="2"></path></svg>
+                        <h4 class="text-sm font-black text-slate-700 uppercase">Tidak Ada Data Pegawai</h4>
                         <p class="text-xs text-slate-400 mt-1 mb-4">Belum ada pegawai atau hasil pencarian tidak ditemukan.</p>
-                        <button onclick="openAddEmployeeModal()" class="px-5 py-2.5 rounded-xl text-white font-black text-xs uppercase" style="background-color: var(--teal-primary);">+ Tambah Pegawai Pertama</button>
+                        <button onclick="openAddEmployeeModal()" class="px-4 py-2 rounded-xl text-white font-black text-xs uppercase" style="background-color: var(--teal-primary);">+ Tambah Pegawai Pertama</button>
                     </div>
                 `;
                 return;
@@ -799,72 +649,77 @@
 
             container.innerHTML = filteredEmployees.map(emp => {
                 const totalUsage = calculateEmployeeTotal(emp);
-                const limit = emp.budgetLimit || 80000;
+                const baseLimit = emp.budgetLimit || 80000;
+                const absentDays = getAbsentDaysCount(emp);
+                const limit = getEffectiveBudget(emp);
                 const remaining = limit - totalUsage;
-                const percentage = Math.min(Math.round((totalUsage / limit) * 100), 100);
+                const percentage = limit > 0 ? Math.min(Math.round((totalUsage / limit) * 100), 100) : (totalUsage > 0 ? 100 : 0);
                 const barColor = totalUsage > limit ? '#ef4444' : (percentage >= 90 ? '#f59e0b' : '#005E6A');
                 const initial = emp.name ? emp.name.charAt(0).toUpperCase() : '?';
                 const isCollapsed = collapsedEmployees.has(emp.id);
 
                 return `
-                <div class="rounded-[2.5rem] border border-slate-200 ${isCollapsed ? 'p-5 md:p-6' : 'p-6 md:p-8'} bg-white card-shadow relative transition-all">
-                    <div class="flex flex-col md:flex-row justify-between items-start ${isCollapsed ? 'mb-0' : 'mb-8'} gap-6">
+                <div class="rounded-3xl border border-slate-200 ${isCollapsed ? 'p-4' : 'p-4 md:p-5'} bg-white card-shadow relative transition-all">
+                    <div class="flex flex-col md:flex-row justify-between items-start ${isCollapsed ? 'mb-0' : 'mb-4'} gap-4">
                         <div class="flex-1 w-full">
-                            <div class="flex items-center justify-between md:justify-start gap-4">
-                                <h3 class="font-black text-xl md:text-2xl uppercase text-slate-900 tracking-tight flex items-center gap-3 flex-1">
+                            <div class="flex items-center justify-between md:justify-start gap-3">
+                                <h3 class="font-black text-lg md:text-xl uppercase text-slate-900 tracking-tight flex items-center gap-2.5 flex-1">
                                     <span class="profile-img">${initial}</span>
                                     <input type="text" value="${escapeHtml(emp.name)}" onchange="updateEmployeeName('${emp.id}', this.value)" class="bg-transparent font-black outline-none border-b border-transparent focus:border-teal-500 hover:border-slate-300 transition-all uppercase w-full">
                                 </h3>
-                                <button onclick="deleteEmployee('${emp.id}')" title="Hapus Pegawai" class="text-slate-300 hover:text-red-500 font-bold p-2 transition-all">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-width="2"></path></svg>
+                                <button onclick="deleteEmployee('${emp.id}')" title="Hapus Pegawai" class="text-slate-300 hover:text-red-500 font-bold p-1.5 transition-all">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-width="2"></path></svg>
                                 </button>
                             </div>
 
-                            <!-- FITUR KETERANGAN & NO WHATSAPP PADA NAMA PEGAWAI -->
-                            <div class="mt-3 flex flex-col sm:flex-row sm:items-center gap-2 max-w-2xl ${isCollapsed ? 'hidden' : ''}">
-                                <div class="flex items-center gap-2 flex-1">
-                                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-wider whitespace-nowrap">Keterangan:</label>
-                                    <input type="text" value="${escapeHtml(emp.keterangan || '')}" placeholder="Isi keterangan di sini..." onchange="updateEmployeeKet('${emp.id}', this.value)" class="keterangan-input w-full uppercase" />
+                            <!-- FITUR KETERANGAN & NO WHATSAPP -->
+                            <div class="mt-2 flex flex-col sm:flex-row sm:items-center gap-2 max-w-2xl ${isCollapsed ? 'hidden' : ''}">
+                                <div class="flex items-center gap-1.5 flex-1">
+                                    <label class="text-[9px] font-black text-slate-400 uppercase tracking-wider whitespace-nowrap">Ket:</label>
+                                    <input type="text" value="${escapeHtml(emp.keterangan || '')}" placeholder="Isi keterangan..." onchange="updateEmployeeKet('${emp.id}', this.value)" class="keterangan-input w-full uppercase" />
                                 </div>
-                                <div class="flex items-center gap-2 sm:w-52">
-                                    <label class="text-[10px] font-black text-emerald-600 uppercase tracking-wider whitespace-nowrap">No. WA:</label>
+                                <div class="flex items-center gap-1.5 sm:w-48">
+                                    <label class="text-[9px] font-black text-emerald-600 uppercase tracking-wider whitespace-nowrap">WA:</label>
                                     <input type="tel" value="${escapeHtml(emp.whatsapp || '')}" placeholder="0812xxxx..." onchange="updateEmployeeWa('${emp.id}', this.value)" class="keterangan-input w-full font-mono" />
                                 </div>
                             </div>
 
-                            <!-- TOMBOL AKSI: RINCIAN, WHATSAPP & LIPAT/BUKA DETAIL -->
-                            <div class="mt-3 flex flex-wrap items-center gap-2 no-print">
-                                <button onclick="printIndividualEmployee('${emp.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-1.5 rounded-xl font-black text-[10px] uppercase flex items-center gap-1.5 border border-slate-200 transition-all shadow-sm">
-                                    <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" stroke-width="2"></path></svg>
-                                    Rincian Pegawai
+                            <!-- TOMBOL AKSI -->
+                            <div class="mt-2.5 flex flex-wrap items-center gap-1.5 no-print">
+                                <button onclick="printIndividualEmployee('${emp.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-lg font-black text-[9px] uppercase flex items-center gap-1 border border-slate-200 transition-all">
+                                    <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" stroke-width="2"></path></svg>
+                                    Rincian
                                 </button>
 
-                                <button onclick="shareEmployeeWhatsApp('${emp.id}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3.5 py-1.5 rounded-xl font-black text-[10px] uppercase flex items-center gap-1.5 border border-emerald-200 transition-all shadow-sm" title="Salin & Kirim Rincian Limit ke WhatsApp">
-                                    <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.986L2 22l5.182-1.359a9.93 9.93 0 004.849 1.26h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0012.031 2zm5.822 14.274c-.246.693-1.432 1.326-1.984 1.409-.506.076-1.147.108-1.851-.116-.427-.135-.975-.316-1.677-.619-2.952-1.274-4.88-4.248-5.028-4.445-.147-.197-1.2-1.596-1.2-3.045 0-1.449.76-2.161 1.03-2.456.27-.295.589-.369.786-.369.196 0 .393.002.565.01.181.009.424-.069.663.506.246.59.835 2.038.909 2.186.074.148.123.32.025.517-.098.197-.148.32-.295.492-.147.172-.31.384-.442.516-.147.147-.301.307-.129.602.172.295.764 1.26 1.64 2.041 1.127 1.005 2.077 1.317 2.372 1.464.295.148.467.123.639-.074.172-.197.737-.86.934-1.155.197-.295.393-.246.664-.148.27.099 1.719.811 2.014.959.295.147.492.221.565.344.074.123.074.713-.172 1.406z"/></svg>
+                                <button onclick="shareEmployeeWhatsApp('${emp.id}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1 rounded-lg font-black text-[9px] uppercase flex items-center gap-1 border border-emerald-200 transition-all" title="Salin & Kirim Rincian Limit ke WhatsApp">
+                                    <svg class="w-3 h-3 text-emerald-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.986L2 22l5.182-1.359a9.93 9.93 0 004.849 1.26h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0012.031 2zm5.822 14.274c-.246.693-1.432 1.326-1.984 1.409-.506.076-1.147.108-1.851-.116-.427-.135-.975-.316-1.677-.619-2.952-1.274-4.88-4.248-5.028-4.445-.147-.197-1.2-1.596-1.2-3.045 0-1.449.76-2.161 1.03-2.456.27-.295.589-.369.786-.369.196 0 .393.002.565.01.181.009.424-.069.663.506.246.59.835 2.038.909 2.186.074.148.123.32.025.517-.098.197-.148.32-.295.492-.147.172-.31.384-.442.516-.147.147-.301.307-.129.602.172.295.764 1.26 1.64 2.041 1.127 1.005 2.077 1.317 2.372 1.464.295.148.467.123.639-.074.172-.197.737-.86.934-1.155.197-.295.393-.246.664-.148.27.099 1.719.811 2.014.959.295.147.492.221.565.344.074.123.074.713-.172 1.406z"/></svg>
                                     Info WA
                                 </button>
 
-                                <button onclick="toggleEmployeeCollapse('${emp.id}')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 px-3.5 py-1.5 rounded-xl font-black text-[10px] uppercase flex items-center gap-1.5 border border-sky-200 transition-all shadow-sm">
-                                    <svg class="w-3.5 h-3.5 transition-transform ${isCollapsed ? '' : 'rotate-180'}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                                    ${isCollapsed ? 'Buka Menu' : 'Lipat'}
+                                <button onclick="toggleEmployeeCollapse('${emp.id}')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 px-3 py-1 rounded-lg font-black text-[9px] uppercase flex items-center gap-1 border border-sky-200 transition-all">
+                                    <svg class="w-3 h-3 transition-transform ${isCollapsed ? '' : 'rotate-180'}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                                    ${isCollapsed ? 'Buka' : 'Lipat'}
                                 </button>
                             </div>
                         </div>
 
-                        <div class="text-right flex flex-col items-end min-w-[280px] md:min-w-[320px] w-full md:w-auto bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                            <div class="flex w-full mb-2">
-                                <div class="flex-1 text-left pr-3">
-                                    <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Penggunaan</p>
-                                    <h4 class="text-xl font-black text-slate-900 tracking-tight">${formatRupiah(totalUsage)}</h4>
+                        <div class="text-right flex flex-col items-end min-w-[260px] md:min-w-[290px] w-full md:w-auto bg-slate-50 px-4 py-3 rounded-2xl border border-slate-100">
+                            <div class="flex w-full mb-1.5">
+                                <div class="flex-1 text-left pr-2">
+                                    <p class="text-[8px] font-black text-slate-400 uppercase tracking-widest">Penggunaan</p>
+                                    <h4 class="text-base md:text-lg font-black text-slate-900 tracking-tight">${formatRupiah(totalUsage)}</h4>
                                 </div>
-                                <div class="flex-1 text-right pl-3 border-l border-slate-200">
-                                    <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Sisa Limit</p>
-                                    <h4 class="text-xl font-black ${remaining < 0 ? 'text-red-500' : 'text-teal-600'} tracking-tight">${formatRupiah(remaining)}</h4>
+                                <div class="flex-1 text-right pl-2 border-l border-slate-200">
+                                    <p class="text-[8px] font-black text-slate-400 uppercase tracking-widest">Sisa Limit</p>
+                                    <h4 class="text-base md:text-lg font-black ${remaining < 0 ? 'text-red-500' : 'text-teal-600'} tracking-tight">${formatRupiah(remaining)}</h4>
                                 </div>
                             </div>
-                            <div class="w-full mt-2">
-                                <div class="flex justify-between text-[9px] font-black uppercase mb-1.5">
-                                    <span class="text-slate-400">Budget Limit (<span onclick="editBudgetLimit('${emp.id}')" class="underline cursor-pointer hover:text-teal-600">${formatRupiah(limit)}</span>)</span>
+                            <div class="w-full">
+                                <div class="flex justify-between text-[8px] font-black uppercase mb-1">
+                                    <span class="text-slate-400">
+                                        Limit (<span onclick="editBudgetLimit('${emp.id}')" class="underline cursor-pointer hover:text-teal-600">${formatRupiah(limit)}</span>)
+                                        ${absentDays > 0 ? `<span class="text-amber-600 ml-1" title="Budget dasar ${formatRupiah(baseLimit)} dikurangi ${absentDays} hari tidak hadir">-${absentDays}hr</span>` : ''}
+                                    </span>
                                     <span style="color: ${barColor}">${percentage}%</span>
                                 </div>
                                 <div class="progress-container">
@@ -874,8 +729,8 @@
                         </div>
                     </div>
 
-                    <!-- HARI (SENIN - JUMAT) -->
-                    <div class="${isCollapsed ? 'hidden' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4'}">
+                    <!-- HARI (SENIN - JUMAT) - MODEL RINGKAS & TOMBOL +MENU DI ATAS -->
+                    <div class="${isCollapsed ? 'hidden' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5'}">
                         ${DAYS_LIST.map(day => renderDayColumn(emp, day)).join('')}
                     </div>
                 </div>
@@ -885,27 +740,47 @@
 
         function renderDayColumn(emp, day) {
             const items = (emp.days && emp.days[day]) ? emp.days[day] : [];
+            const dayTotal = items.reduce((acc, i) => acc + ((i.qty || 1) * (i.price || 0)), 0);
+            const status = (emp.dayStatus && emp.dayStatus[day]) ? emp.dayStatus[day].toUpperCase() : 'HADIR';
+            const isAbsent = status !== 'HADIR';
             
             return `
-            <div class="p-3.5 rounded-3xl border border-slate-100 flex flex-col justify-between" style="background-color: var(--barely-gray);">
-                <div>
-                    <span class="text-[10px] font-black text-slate-400 block mb-3 uppercase text-center tracking-widest">${day}</span>
-                    <div class="space-y-2.5">
-                        ${items.map(item => `
-                            <div class="bg-white p-2.5 rounded-2xl border border-slate-200 card-shadow">
-                                <input type="text" list="masterItemsDatalist" value="${escapeHtml(item.name)}" onchange="updateItemName('${emp.id}', '${day}', '${item.id}', this.value)" class="item-input-box mb-1.5 uppercase" placeholder="MENU...">
-                                <div class="flex items-center justify-between gap-1">
-                                    <input type="number" min="1" value="${item.qty || 1}" onchange="updateItemQty('${emp.id}', '${day}', '${item.id}', this.value)" class="w-10 bg-slate-50 text-xs font-black outline-none text-center rounded py-1 border border-slate-200">
-                                    <div class="text-right flex-1">
-                                        <p class="text-[9px] font-black text-slate-900">${formatRupiah((item.qty || 1) * (item.price || 0))}</p>
-                                    </div>
-                                    <button onclick="deleteItem('${emp.id}', '${day}', '${item.id}')" class="text-slate-300 hover:text-red-500 font-black ml-1 text-sm">×</button>
+            <div class="p-2 rounded-2xl border ${isAbsent ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200/80'} flex flex-col" style="${isAbsent ? '' : 'background-color: var(--barely-gray);'}">
+                <!-- HEADER HARI + STATUS KEHADIRAN + TOMBOL + MENU DI ATAS -->
+                <div class="flex items-center justify-between gap-1 mb-1.5 px-0.5">
+                    <div class="flex items-center gap-1 min-w-0">
+                        <span class="text-[10px] font-black ${isAbsent ? 'text-amber-700' : 'text-slate-700'} uppercase tracking-wider">${day}</span>
+                        ${dayTotal > 0 ? `<span class="text-[8px] font-bold text-teal-700 bg-teal-50 px-1 rounded">${formatRupiah(dayTotal)}</span>` : ''}
+                    </div>
+                    <button onclick="addItem('${emp.id}', '${day}')" class="px-2 py-0.5 rounded-lg text-[8px] font-black uppercase text-white transition-all shadow-xs hover:opacity-90 shrink-0" style="background-color: var(--teal-primary);">+ MENU</button>
+                </div>
+                <div class="mb-2 px-0.5">
+                    <select onchange="updateDayStatus('${emp.id}', '${day}', this.value)" class="w-full text-[9px] font-black uppercase rounded-lg px-1.5 py-1 border outline-none cursor-pointer transition-all ${isAbsent ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-600'}">
+                        <option value="HADIR" ${status === 'HADIR' ? 'selected' : ''}>HADIR</option>
+                        <option value="CUTI" ${status === 'CUTI' ? 'selected' : ''}>CUTI (-Limit)</option>
+                        <option value="SAKIT" ${status === 'SAKIT' ? 'selected' : ''}>SAKIT (-Limit)</option>
+                        <option value="IZIN" ${status === 'IZIN' ? 'selected' : ''}>IZIN (-Limit)</option>
+                    </select>
+                </div>
+                <!-- DAFTAR ITEM COMPACT -->
+                <div class="space-y-1.5">
+                    ${items.length === 0 ? `<div class="text-[9px] text-center ${isAbsent ? 'text-amber-600 font-bold' : 'text-slate-400 italic opacity-70'} py-2">${isAbsent ? status : 'Kosong'}</div>` : ''}
+                    ${items.map(item => `
+                        <div class="bg-white px-2 py-1.5 rounded-lg border border-slate-200 shadow-xs hover:border-teal-400 transition-colors">
+                            <input type="text" list="masterItemsDatalist" value="${escapeHtml(item.name)}" onchange="updateItemName('${emp.id}', '${day}', '${item.id}', this.value)" class="item-input-compact uppercase w-full mb-1" placeholder="KETIK NAMA MENU..." title="${escapeHtml(item.name)}">
+                            <div class="flex items-center justify-between gap-1 pt-1 border-t border-slate-100">
+                                <div class="flex items-center gap-1">
+                                    <span class="text-[8px] font-bold text-slate-400 uppercase">Qty</span>
+                                    <input type="number" min="1" value="${item.qty || 1}" onchange="updateItemQty('${emp.id}', '${day}', '${item.id}', this.value)" class="w-8 bg-slate-50 text-[10px] font-black outline-none text-center rounded py-0.5 border border-slate-200" title="Qty">
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[9px] font-black text-slate-600 whitespace-nowrap">${formatRupiah((item.qty || 1) * (item.price || 0))}</span>
+                                    <button onclick="deleteItem('${emp.id}', '${day}', '${item.id}')" class="text-slate-300 hover:text-red-500 font-black text-xs leading-none px-0.5" title="Hapus">×</button>
                                 </div>
                             </div>
-                        `).join('')}
-                    </div>
+                        </div>
+                    `).join('')}
                 </div>
-                <button onclick="addItem('${emp.id}', '${day}')" class="w-full mt-3 py-2.5 border-2 border-dashed border-slate-300 rounded-2xl text-slate-400 font-black text-[9px] hover:bg-white hover:text-slate-600 transition-all uppercase">+ MENU</button>
             </div>
             `;
         }
@@ -923,11 +798,11 @@
 
             tbody.innerHTML = filtered.map((item) => `
                 <tr class="border-b border-slate-50 hover:bg-slate-50/50">
-                    <td class="py-2.5 pr-2 uppercase font-bold text-slate-700 text-[10px]">${escapeHtml(item.name)}</td>
-                    <td class="py-2.5 text-right">
+                    <td class="py-2 pr-2 uppercase font-bold text-slate-700 text-[10px]">${escapeHtml(item.name)}</td>
+                    <td class="py-2 text-right">
                         <input type="number" value="${item.price}" onchange="updateMasterPrice('${escapeHtml(item.name)}', this.value)" class="w-24 text-right bg-slate-50 rounded-lg px-2 py-1 outline-none font-mono text-[10px] font-bold border border-slate-200">
                     </td>
-                    <td class="py-2.5 text-center w-10">
+                    <td class="py-2 text-center w-10">
                         <button onclick="deleteMasterItem('${escapeHtml(item.name)}')" class="text-slate-300 hover:text-red-500 font-bold text-sm">×</button>
                     </td>
                 </tr>
@@ -947,7 +822,7 @@
         function handleAddEmployee(e) {
             e.preventDefault();
             const name = document.getElementById('newEmpName').value.trim();
-            const ket = document.getElementById('newEmpKet').value.trim() || "...............................................";
+            const ket = document.getElementById('newEmpKet').value.trim();
             const wa = document.getElementById('newEmpWa').value.trim();
             const budget = parseInt(document.getElementById('newEmpBudget').value) || 80000;
 
@@ -959,6 +834,7 @@
                 keterangan: ket,
                 whatsapp: wa,
                 budgetLimit: budget,
+                dayStatus: { SENIN: "HADIR", SELASA: "HADIR", RABU: "HADIR", KAMIS: "HADIR", JUMAT: "HADIR" },
                 days: { SENIN: [], SELASA: [], RABU: [], KAMIS: [], JUMAT: [] }
             };
 
@@ -1096,17 +972,19 @@
             }
         }
 
-        // --- FITUR POIN 3: WHATSAPP SHARE RINGKASAN ---
+        // --- WHATSAPP SHARE RINGKASAN ---
         function shareEmployeeWhatsApp(empId) {
             const emp = appState.employees.find(e => e.id === empId);
             if (!emp) return;
 
             const totalUsage = calculateEmployeeTotal(emp);
-            const limit = emp.budgetLimit || 80000;
+            const limit = getEffectiveBudget(emp);
+            const absentDays = getAbsentDaysCount(emp);
             const remaining = limit - totalUsage;
 
             let detailLines = [];
             DAYS_LIST.forEach(day => {
+                const status = (emp.dayStatus && emp.dayStatus[day]) ? emp.dayStatus[day].toUpperCase() : 'HADIR';
                 const items = (emp.days && emp.days[day]) ? emp.days[day].filter(i => (i.name || '').trim()) : [];
                 if (items.length > 0) {
                     const itemLines = items.map(i => {
@@ -1115,7 +993,9 @@
                         const subtotal = qty * price;
                         return `  - ${i.name} (${qty} x ${formatRupiah(price)} = ${formatRupiah(subtotal)})`;
                     }).join('\n');
-                    detailLines.push(`• *${day}:*\n${itemLines}`);
+                    detailLines.push(`• *${day}${status !== 'HADIR' ? ' [' + status + ']' : ''}:*\n${itemLines}`);
+                } else if (status !== 'HADIR') {
+                    detailLines.push(`• *${day}:* ${status}`);
                 }
             });
 
@@ -1123,16 +1003,18 @@
             const statusLimit = remaining < 0
                 ? `Melebihi Limit: *${formatRupiah(Math.abs(remaining))}*`
                 : `Sisa Limit: *${formatRupiah(remaining)}*`;
+            const ketText = (emp.keterangan && emp.keterangan.trim()) ? `Keterangan: ${emp.keterangan.trim()}\n` : '';
+            const absentNote = absentDays > 0 ? ` (${absentDays} hari tidak hadir)` : '';
 
             const message = `*INFO EXTRA FOOD - COC CASH*\n` +
                 `${appState.period || ''}\n\n` +
                 `Nama: *${emp.name}*\n` +
-                `Budget Limit: ${formatRupiah(limit)}\n` +
+                `${ketText}` +
+                `Budget Limit: ${formatRupiah(limit)}${absentNote}\n` +
                 `Sudah Terpakai: *${formatRupiah(totalUsage)}*\n` +
                 `${statusLimit}` +
                 `${rincianText}`;
 
-            // Salin otomatis ke clipboard terlebih dahulu
             const tempArea = document.createElement('textarea');
             tempArea.value = message;
             document.body.appendChild(tempArea);
@@ -1142,7 +1024,6 @@
             } catch (e) {}
             document.body.removeChild(tempArea);
 
-            // Format nomor tujuan jika sudah diisi pada kartu pegawai
             const targetPhone = formatPhoneForWa(emp.whatsapp);
             const waUrl = targetPhone
                 ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`
@@ -1155,7 +1036,7 @@
             window.open(waUrl, '_blank');
         }
 
-        // --- FITUR POIN 4: MODE RINGKAS (ACCORDION) ---
+        // --- MODE RINGKAS (ACCORDION) ---
         function toggleEmployeeCollapse(empId) {
             if (collapsedEmployees.has(empId)) {
                 collapsedEmployees.delete(empId);
@@ -1193,7 +1074,7 @@
             if (!emp.days) emp.days = {};
             if (!emp.days[day]) emp.days[day] = [];
 
-            emp.days[day].push({
+            emp.days[day].unshift({
                 id: 'item_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
                 name: '',
                 qty: 1,
@@ -1230,7 +1111,8 @@
             if (confirmClear) {
                 appState.employees.forEach(emp => {
                     emp.days = { SENIN: [], SELASA: [], RABU: [], KAMIS: [], JUMAT: [] };
-                    emp.keterangan = "...............................................";
+                    emp.dayStatus = { SENIN: "HADIR", SELASA: "HADIR", RABU: "HADIR", KAMIS: "HADIR", JUMAT: "HADIR" };
+                    emp.keterangan = "";
                 });
                 
                 appState.period = newPeriodName.trim().toUpperCase();
@@ -1327,6 +1209,7 @@
 
             newState.period = raw.period || raw.periode || raw.periodeAktif || DEFAULT_STATE.period;
             newState.month = raw.month || raw.bulan || raw.bulanBerjalan || DEFAULT_STATE.month;
+            newState.dailyBudget = (raw.dailyBudget !== undefined && !isNaN(parseInt(raw.dailyBudget))) ? parseInt(raw.dailyBudget) : 20000;
             newState.history = Array.isArray(raw.history) ? raw.history : [];
 
             if (Array.isArray(raw.masterItems)) {
@@ -1350,9 +1233,14 @@
             if (Array.isArray(rawEmployees) && rawEmployees.length > 0) {
                 newState.employees = rawEmployees.map((emp, index) => {
                     const empName = (emp.name || emp.nama || emp.namaPegawai || `PEGAWAI ${index + 1}`).toUpperCase();
-                    const empKet = emp.keterangan || emp.ket || emp.note || emp.catatan || "...............................................";
+                    const rawKet = (emp.keterangan || emp.ket || emp.note || emp.catatan || "").trim();
+                    const empKet = /^\.+$/.test(rawKet) ? "" : rawKet;
                     const empWa = emp.whatsapp || emp.wa || emp.noWa || emp.phone || "";
                     const empBudget = parseInt(emp.budgetLimit || emp.budget || emp.limit) || 80000;
+                    const empDayStatus = Object.assign(
+                        { SENIN: "HADIR", SELASA: "HADIR", RABU: "HADIR", KAMIS: "HADIR", JUMAT: "HADIR" },
+                        emp.dayStatus || {}
+                    );
                     
                     const normalizedDays = { SENIN: [], SELASA: [], RABU: [], KAMIS: [], JUMAT: [] };
                     const rawDays = emp.days || emp.hari || emp.jadwal || {};
@@ -1384,6 +1272,7 @@
                         keterangan: empKet,
                         whatsapp: empWa,
                         budgetLimit: empBudget,
+                        dayStatus: empDayStatus,
                         days: normalizedDays
                     };
                 });
@@ -1436,15 +1325,31 @@
             if (!printContainer) return;
 
             let totalAll = 0;
+            let totalBudgetAll = 0;
 
             const rowsHtml = appState.employees.map((emp, index) => {
                 const totalEmp = calculateEmployeeTotal(emp);
                 totalAll += totalEmp;
+                const absentItems = DAYS_LIST.filter(d => emp.dayStatus && emp.dayStatus[d] && emp.dayStatus[d] !== 'HADIR')
+                    .map(d => `${d}:${emp.dayStatus[d]}`);
+                const presentCount = DAYS_LIST.length - absentItems.length;
+                const empBudget = getEffectiveBudget(emp);
+                totalBudgetAll += empBudget;
+
+                const statusText = absentItems.length > 0
+                    ? `${absentItems.join(' ')}, HADIR ${presentCount} HARI`
+                    : `HADIR ${presentCount} HARI`;
+                const ketClean = (emp.keterangan || '').trim();
+                const fullKetHtml = ketClean
+                    ? `${escapeHtml(statusText)}<br><span style="color:#444; font-weight:normal;">${escapeHtml(ketClean)}</span>`
+                    : escapeHtml(statusText);
 
                 return `
                     <tr>
                         <td style="border:1px solid #333; padding:6px 10px; text-align:center; font-size:11px;">${index + 1}</td>
                         <td style="border:1px solid #333; padding:6px 12px; font-size:11px; text-transform:uppercase;">${escapeHtml(emp.name)}</td>
+                        <td style="border:1px solid #333; padding:6px 10px; font-size:10px; text-transform:uppercase;">${fullKetHtml}</td>
+                        <td style="border:1px solid #333; padding:6px 10px; text-align:right; font-size:11px;">${formatRupiah(empBudget)}</td>
                         <td style="border:1px solid #333; padding:6px 12px; text-align:right; font-size:11px;">${formatRupiah(totalEmp)}</td>
                     </tr>
                 `;
@@ -1542,13 +1447,16 @@
                             <tr style="font-size: 11px; text-transform: uppercase; font-weight: bold;">
                                 <th style="border: 1px solid #333; padding: 6px; text-align: center; width: 40px;">NO</th>
                                 <th style="border: 1px solid #333; padding: 6px 12px; text-align: center;">NAMA</th>
-                                <th style="border: 1px solid #333; padding: 6px 12px; text-align: center; width: 140px;">TOTAL</th>
+                                <th style="border: 1px solid #333; padding: 6px 10px; text-align: center;">KETERANGAN</th>
+                                <th style="border: 1px solid #333; padding: 6px 10px; text-align: center; width: 120px;">BUDGET</th>
+                                <th style="border: 1px solid #333; padding: 6px 12px; text-align: center; width: 130px;">TOTAL</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${rowsHtml}
                             <tr style="font-size: 11px; font-weight: bold;">
-                                <td colspan="2" style="border: 1px solid #333; padding: 8px 12px; text-align: right; text-transform: uppercase;">GRAND TOTAL</td>
+                                <td colspan="3" style="border: 1px solid #333; padding: 8px 12px; text-align: right; text-transform: uppercase;">GRAND TOTAL</td>
+                                <td style="border: 1px solid #333; padding: 8px 10px; text-align: right;">${formatRupiah(totalBudgetAll)}</td>
                                 <td style="border: 1px solid #333; padding: 8px 12px; text-align: right;">${formatRupiah(totalAll)}</td>
                             </tr>
                         </tbody>
@@ -1571,12 +1479,16 @@
             if (!printContainer) return;
 
             const totalEmp = calculateEmployeeTotal(emp);
+            const effLimit = getEffectiveBudget(emp);
+            const absentDays = getAbsentDaysCount(emp);
+            const ketClean = (emp.keterangan || '').trim();
 
             let daysDetailsHtml = '';
 
             DAYS_LIST.forEach(day => {
+                const status = (emp.dayStatus && emp.dayStatus[day]) ? emp.dayStatus[day].toUpperCase() : 'HADIR';
                 const items = (emp.days && emp.days[day]) ? emp.days[day] : [];
-                if (items.length > 0) {
+                if (items.length > 0 || status !== 'HADIR') {
                     const itemRows = items.map(item => `
                         <tr>
                             <td style="padding: 2px 0; font-size: 10px; uppercase; color: #444;">${escapeHtml(item.name)}</td>
@@ -1587,12 +1499,8 @@
 
                     daysDetailsHtml += `
                         <div style="margin-bottom: 16px;">
-                            <div style="font-size: 10px; text-transform: uppercase; font-weight: bold; border-bottom: 1px solid #333; padding-bottom: 2px; margin-bottom: 4px; color: #111;">${day}</div>
-                            <table style="width: 100%; border-collapse: collapse;">
-                                <tbody>
-                                    ${itemRows}
-                                </tbody>
-                            </table>
+                            <div style="font-size: 10px; text-transform: uppercase; font-weight: bold; border-bottom: 1px solid #333; padding-bottom: 2px; margin-bottom: 4px; color: #111;">${day}${status !== 'HADIR' ? ' - ' + status : ''}</div>
+                            ${items.length > 0 ? `<table style="width: 100%; border-collapse: collapse;"><tbody>${itemRows}</tbody></table>` : `<div style="font-size: 10px; color: #666; font-style: italic;">${status} (Budget harian dikurangi)</div>`}
                         </div>
                     `;
                 }
@@ -1603,7 +1511,9 @@
                     <div style="text-align: center; margin-bottom: 25px; line-height: 1.5; color: #555;">
                         <div style="font-size: 11px; text-transform: uppercase;">RINCIAN EXTRA FOOD</div>
                         <div style="font-size: 11px; text-transform: uppercase;">${escapeHtml(emp.name)}</div>
+                        ${ketClean ? `<div style="font-size: 10px; text-transform: uppercase; font-weight: bold; color: #333;">KET: ${escapeHtml(ketClean)}</div>` : ''}
                         <div style="font-size: 11px; text-transform: uppercase;">${escapeHtml(appState.period || '')}</div>
+                        ${absentDays > 0 ? `<div style="font-size: 10px; color: #555;">LIMIT EFEKTIF: ${formatRupiah(effLimit)} (-${absentDays} HARI)</div>` : ''}
                     </div>
 
                     <div style="margin-bottom: 20px;">
