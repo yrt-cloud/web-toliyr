@@ -981,6 +981,40 @@
             }
         }
 
+        // --- ITEM ACTIONS ---
+        function addItem(empId, day) {
+            const emp = appState.employees.find(e => e.id === empId);
+            if (!emp) return;
+
+            if (!emp.days) emp.days = {};
+            if (!emp.days[day]) emp.days[day] = [];
+
+            // Item baru ditambahkan di urutan paling atas agar langsung terlihat di dekat tombol + MENU
+            emp.days[day].unshift({
+                id: 'item_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                name: '',
+                qty: 1,
+                price: 0
+            });
+
+            renderApp();
+        }
+
+        function updateItemName(empId, day, itemId, val) {
+            const emp = appState.employees.find(e => e.id === empId);
+            if (emp && emp.days && emp.days[day]) {
+                const item = emp.days[day].find(i => i.id === itemId);
+                if (item) {
+                    item.name = val.toUpperCase().trim();
+                    const master = appState.masterItems.find(m => m.name.toUpperCase() === item.name);
+                    if (master) {
+                        item.price = master.price;
+                    }
+                    renderApp();
+                }
+            }
+        }
+
         // --- HISTORY PERIODE MANAGEMENT ---
         function startNewPeriod() {
             const currentPeriod = appState.period || "PERIODE 01 - 05 SEPTEMBER 2025";
