@@ -629,6 +629,112 @@
             }
         }
 
+        // --- FUNGSI LIPAT / BUKA KARTU PEGAWAI ---
+        function toggleEmployeeCollapse(empId) {
+            if (collapsedEmployees.has(empId)) {
+                collapsedEmployees.delete(empId);
+            } else {
+                collapsedEmployees.add(empId);
+            }
+            renderEmployees();
+        }
+
+        function toggleAllCompactMode() {
+            isAllCollapsed = !isAllCollapsed;
+            if (isAllCollapsed) {
+                appState.employees.forEach(emp => collapsedEmployees.add(emp.id));
+            } else {
+                collapsedEmployees.clear();
+            }
+            const btn = document.getElementById('globalCompactBtn');
+            if (btn) {
+                btn.querySelector('span').textContent = isAllCollapsed ? 'Buka Semua' : 'Mode Ringkas';
+            }
+            renderEmployees();
+        }
+
+        // --- FUNGSI SALIN INFO WA ---
+        function copyToClipboardFallback(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.top = '-9999px';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            let success = false;
+            try {
+                success = document.execCommand('copy');
+            } catch (err) {
+                console.error('Fallback copy gagal:', err);
+            }
+            document.body.removeChild(textarea);
+            return success;
+        }
+
+        function shareEmployeeWhatsApp(empId) {
+            const emp = appState.employees.find(e => e.id === empId);
+            if (!emp) return;
+
+            const totalUsage = calculateEmployeeTotal(emp);
+            const limit = getEffectiveBudget(emp);
+            const remaining = Number(limit) - Number(totalUsage);
+            const absentDays = getAbsentDaysCount(emp);
+            const ketClean = (emp.keterangan || '').trim();
+
+            let lines = [];
+            lines.push(`*INFO EXTRA FOOD*`);
+            lines.push(`Periode: ${appState.period || '-'}`);
+            lines.push(`Nama: *${emp.name}*`);
+            if (ketClean) lines.push(`Ket: ${ketClean}`);
+            lines.push(`--------------------------------`);
+
+            let hasItems = false;
+            DAYS_LIST.forEach(day => {
+                const status = (emp.dayStatus && emp.dayStatus[day]) ? emp.dayStatus[day].toUpperCase() : 'HADIR';
+                const items = (emp.days && emp.days[day]) ? emp.days[day] : [];
+                if (items.length > 0 || status !== 'HADIR') {
+                    hasItems = true;
+                    lines.push(`*${day}*${status !== 'HADIR' ? ` (${status})` : ''}:`);
+                    items.forEach(item => {
+                        const subtotal = (item.qty || 1) * (item.price || 0);
+                        lines.push(`• ${item.name || 'Menu'} (${item.qty || 1}x) = ${formatRupiah(subtotal)}`);
+                    });
+                }
+            });
+
+            if (!hasItems) {
+                lines.push(`(Belum ada pengambilan menu)`);
+            }
+
+            lines.push(`--------------------------------`);
+            lines.push(`Limit: ${formatRupiah(limit)}${absentDays > 0 ? ` (-${absentDays} hari)` : ''}`);
+            lines.push(`Terpakai: *${formatRupiah(totalUsage)}*`);
+            lines.push(`Sisa Limit: *${formatRupiah(remaining)}*`);
+
+            const message = lines.join('\n');
+
+            // Salin langsung ke clipboard agar bisa langsung di-paste ke WhatsApp
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(message).then(() => {
+                    showToast(`Info WA ${emp.name} berhasil disalin! Silakan paste di WhatsApp.`);
+                }).catch(() => {
+                    if (copyToClipboardFallback(message)) {
+                        showToast(`Info WA ${emp.name} berhasil disalin! Silakan paste di WhatsApp.`);
+                    } else {
+                        showToast(`Gagal menyalin otomatis.`);
+                    }
+                });
+            } else {
+                if (copyToClipboardFallback(message)) {
+                    showToast(`Info WA ${emp.name} berhasil disalin! Silakan paste di WhatsApp.`);
+                } else {
+                    showToast(`Gagal menyalin otomatis.`);
+                }
+            }
+        }
+
         function renderEmployees() {
             const container = document.getElementById('employeeList');
             const searchKeyword = (document.getElementById('searchEmployee')?.value || "").toLowerCase().trim();
@@ -697,9 +803,9 @@
                                     Rincian
                                 </button>
 
-                                <button onclick="shareEmployeeWhatsApp('${emp.id}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1 rounded-lg font-black text-[9px] uppercase flex items-center gap-1 border border-emerald-200 transition-all" title="Salin & Kirim Rincian Limit ke WhatsApp">
+                                <button onclick="shareEmployeeWhatsApp('${emp.id}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1 rounded-lg font-black text-[9px] uppercase flex items-center gap-1 border border-emerald-200 transition-all" title="Salin Rincian untuk dikirim ke WhatsApp">
                                     <svg class="w-3 h-3 text-emerald-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.986L2 22l5.182-1.359a9.93 9.93 0 004.849 1.26h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0012.031 2zm5.822 14.274c-.246.693-1.432 1.326-1.984 1.409-.506.076-1.147.108-1.851-.116-.427-.135-.975-.316-1.677-.619-2.952-1.274-4.88-4.248-5.028-4.445-.147-.197-1.2-1.596-1.2-3.045 0-1.449.76-2.161 1.03-2.456.27-.295.589-.369.786-.369.196 0 .393.002.565.01.181.009.424-.069.663.506.246.59.835 2.038.909 2.186.074.148.123.32.025.517-.098.197-.148.32-.295.492-.147.172-.31.384-.442.516-.147.147-.301.307-.129.602.172.295.764 1.26 1.64 2.041 1.127 1.005 2.077 1.317 2.372 1.464.295.148.467.123.639-.074.172-.197.737-.86.934-1.155.197-.295.393-.246.664-.148.27.099 1.719.811 2.014.959.295.147.492.221.565.344.074.123.074.713-.172 1.406z"/></svg>
-                                    Info WA
+                                    Salin WA
                                 </button>
 
                                 <button onclick="toggleEmployeeCollapse('${emp.id}')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 px-3 py-1 rounded-lg font-black text-[9px] uppercase flex items-center gap-1 border border-sky-200 transition-all">
@@ -890,6 +996,14 @@
             return digits;
         }
 
+        function deleteEmployee(empId) {
+            const emp = appState.employees.find(e => e.id === empId);
+            if (!emp) return;
+            appState.employees = appState.employees.filter(e => e.id !== empId);
+            renderApp();
+            showToast(`Pegawai ${emp.name} berhasil dihapus`);
+        }
+
         function updateItemQty(empId, day, itemId, val) {
             const emp = appState.employees.find(e => e.id === empId);
             if (emp && emp.days && emp.days[day]) {
@@ -950,11 +1064,9 @@
         }
 
         function deleteMasterItem(name) {
-            if (confirm(`Hapus menu "${name}" dari Master Barang?`)) {
-                appState.masterItems = appState.masterItems.filter(m => m.name !== name);
-                renderApp();
-                showToast(`Menu ${name} dihapus dari master.`);
-            }
+            appState.masterItems = appState.masterItems.filter(m => m.name !== name);
+            renderApp();
+            showToast(`Menu ${name} dihapus dari master.`);
         }
 
         function editBudgetLimit(empId) {
@@ -1022,19 +1134,15 @@
             
             if (!newPeriodName || !newPeriodName.trim()) return;
 
-            const confirmClear = confirm(`Buat periode baru: "${newPeriodName.trim().toUpperCase()}"?\n\nSemua inputan item makanan harian dan kolom keterangan pegawai akan dikosongkan khusus untuk periode baru ini. (Daftar nama pegawai dan limit budget tetap tersimpan).`);
-
-            if (confirmClear) {
-                appState.employees.forEach(emp => {
-                    emp.days = { SENIN: [], SELASA: [], RABU: [], KAMIS: [], JUMAT: [] };
-                    emp.dayStatus = { SENIN: "HADIR", SELASA: "HADIR", RABU: "HADIR", KAMIS: "HADIR", JUMAT: "HADIR" };
-                    emp.keterangan = "";
-                });
-                
-                appState.period = newPeriodName.trim().toUpperCase();
-                renderApp();
-                showToast(`Periode baru "${appState.period}" siap diisi (data & keterangan kosong).`);
-            }
+            appState.employees.forEach(emp => {
+                emp.days = { SENIN: [], SELASA: [], RABU: [], KAMIS: [], JUMAT: [] };
+                emp.dayStatus = { SENIN: "HADIR", SELASA: "HADIR", RABU: "HADIR", KAMIS: "HADIR", JUMAT: "HADIR" };
+                emp.keterangan = "";
+            });
+            
+            appState.period = newPeriodName.trim().toUpperCase();
+            renderApp();
+            showToast(`Periode baru "${appState.period}" siap diisi (data & keterangan kosong).`);
         }
 
         function saveCurrentToHistory() {
@@ -1097,24 +1205,20 @@
             const item = appState.history.find(h => h.id === histId);
             if (!item) return;
 
-            if (confirm(`Muat data dari history "${item.period}"? Data tampilan sekarang akan digantikan dengan data arsip ini.`)) {
-                appState.period = item.period;
-                appState.month = item.month;
-                appState.employees = JSON.parse(JSON.stringify(item.employees));
-                closeHistoryModal();
-                renderApp();
-                showToast(`Berhasil memuat periode: ${item.period}`);
-            }
+            appState.period = item.period;
+            appState.month = item.month;
+            appState.employees = JSON.parse(JSON.stringify(item.employees));
+            closeHistoryModal();
+            renderApp();
+            showToast(`Berhasil memuat periode: ${item.period}`);
         }
 
         function deleteHistoryItem(histId) {
-            if (confirm("Hapus catatan history ini dari arsip?")) {
-                appState.history = appState.history.filter(h => h.id !== histId);
-                saveState();
-                updateHistoryBadge();
-                renderHistoryList();
-                showToast("History dihapus");
-            }
+            appState.history = appState.history.filter(h => h.id !== histId);
+            saveState();
+            updateHistoryBadge();
+            renderHistoryList();
+            showToast("History dihapus");
         }
 
         // --- SMART IMPORT & SYNCHRONIZATION BACKUP FILE LAMA ---
@@ -1233,11 +1337,9 @@
         }
 
         function resetAllData() {
-            if (confirm("Apakah Anda yakin ingin mengembalikan data ke kondisi awal default? Semua data yang belum dibackup akan terhapus.")) {
-                appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-                renderApp();
-                showToast("Data dikembalikan ke default");
-            }
+            appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            renderApp();
+            showToast("Data dikembalikan ke default");
         }
 
         function printRekap() {
